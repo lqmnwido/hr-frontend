@@ -1,11 +1,31 @@
+"use client";
+
+import WelcomeHeader from '@/components/dashboard/WelcomeHeader';
+import StatCard from '@/components/dashboard/StatCard';
+import { Users, Calendar as CalendarIcon, ClipboardCheck } from 'lucide-react';
+import RecentActivity from '@/components/dashboard/RecentActivity';
+import StatisticGraph from '@/components/dashboard/StatisticGraph';
+import Announcement, { announcements } from '@/components/dashboard/Announcement'; // Import announcements
+import Calendar from '@/components/dashboard/Calendar';
+
 export default function DashboardPage() {
   return (
-    <div>
-      <h2 className="text-2xl font-bold mb-4">Dashboard</h2>
-      <div className="grid grid-cols-3 gap-4">
-        <div className="card">Total Employees</div>
-        <div className="card">On Leave Today</div>
-        <div className="card">Pending Approvals</div>
+    <div className="p-6 bg-gray-50 min-h-screen">
+      <WelcomeHeader name="Admin" />
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+        <StatCard title="Total Employees" value="124" icon={Users} />
+        <StatCard title="On Leave Today" value="8" icon={CalendarIcon} />
+        <StatCard title="Pending Approvals" value="3" icon={ClipboardCheck} />
+      </div>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2 space-y-6">
+          <StatisticGraph />
+          <RecentActivity />
+        </div>
+        <div className="space-y-6">
+          <Calendar events={announcements} /> {/* Pass announcements as events */}
+          <Announcement />
+        </div>
       </div>
     </div>
   );

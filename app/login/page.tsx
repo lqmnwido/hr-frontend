@@ -4,16 +4,19 @@ import type { NextPage } from 'next';
 import Image from "next/image";
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { useAuthStore } from '@/store/auth';
 
 const LoginPage: NextPage = () => {
   const router = useRouter();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const login = useAuthStore((state) => state.login);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (username === 'admin' && password === '1234') {
+      login();
       router.push('/dashboard');
     } else {
       setError('Invalid username or password');
